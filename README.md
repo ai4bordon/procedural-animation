@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/procedural-animation-v0.2.zip"><strong>Скачать скилл 0.2</strong></a> ·
+  <a href="https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/procedural-animation-v0.2-codex.zip"><strong>Скачать скилл 0.2</strong></a> ·
   <a href="#install">Установка</a> ·
   <a href="#first">Первый ролик</a> ·
   <a href="#scenes">Все сцены</a> ·
@@ -13,14 +13,12 @@
 
 # Procedural Animation
 
-**Скилл для Codex и самостоятельная утилита для создания анимации из кода.** Задайте сцену, движение и звук. Получите MP4, зацикленный GIF, постер и проект, в котором можно поправить даже несколько кадров.
+**Скилл для создания 2D- и 3D-анимации в Codex.** Опишите сцену, движение и звук в чате. Вы получите MP4, GIF, постер и проект для покадровых правок.
 
-Рендер и синтез звука выполняются на вашем компьютере. После установки зависимостей командная строка работает без интернета, ключей API и других скиллов. Для запуска готовых сцен Codex не обязателен.
-
-| Золотой лотос · 420 капель | Серебряный дракон · 1000 капель |
+| Золотой лотос · 420 капель | Золотой дракон «Аурум» · 1000 капель |
 |:---:|:---:|
-| [![Бутоны из жидкого золота раскрываются в лотос](docs/media/lotus.gif)](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/lotus.mp4) | [![Дракон расправляет крылья и взлетает](docs/media/dragon.gif)](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/dragon.mp4) |
-| [MP4 со звуком · 6 с · 1280 × 720](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/lotus.mp4) | [MP4 со звуком · 3 с · 640 × 360](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/dragon.mp4) |
+| [![Золотые капли собираются в бутон лотоса](docs/media/lotus.gif)](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/lotus.mp4) | [![Золотой дракон расправляет крылья и взлетает](docs/media/aurum.gif)](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/aurum.mp4) |
+| [MP4 со звуком · 6 с · 1280 × 720](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/lotus.mp4) | [MP4 со звуком · 12 с · 1920 × 1080](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/aurum.mp4) |
 
 > [!NOTE]
 > **0.2 — предрелиз.** На Windows x64 опробованы оба вида рендера. На Linux и macOS предусмотрена сборка, но выпуск на них пока не проверялся. Сохраняйте копию проекта перед обновлением.
@@ -29,42 +27,132 @@
 
 ## Установка
 
-Для первого 2D-ролика достаточно **Python 3.10+** и зависимостей из [requirements.txt](requirements.txt). На Windows рекомендуем [Python 3.11 x64](https://www.python.org/downloads/). В комплект зависимостей входят Pillow, NumPy и `imageio-ffmpeg`. Если готовый пакет для вашей платформы содержит FFmpeg, устанавливать кодировщик отдельно не потребуется.
+### Что понадобится
 
-**Без Git** скачайте [ZIP предрелиза](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/procedural-animation-v0.2.zip) и извлеките папку `procedural-animation` в каталог `.agents/skills` вашего профиля. В блоке для своей ОС пропустите только строку `git clone`.
+- **Codex с доступом к моделям OpenAI.** Для работы через чат нужны интернет и [вход в Codex](https://learn.chatgpt.com/docs/auth#sign-in-with-chatgpt). Войдите через аккаунт ChatGPT с тарифом, который даёт доступ к Codex, или используйте ключ OpenAI API с оплатой по использованию. Вводить ключ в файлы скилла не нужно.
+- **Python 3.10 или новее.** Для Windows ниже приведены команды с [Python 3.11 x64](https://www.python.org/downloads/). Рендер и синтез звука выполняются на вашем компьютере.
+- **Зависимости из [requirements.txt](requirements.txt).** При установке загрузятся Pillow, NumPy и `imageio-ffmpeg`. Если пакет для вашей платформы содержит FFmpeg, отдельно ставить его не потребуется.
+- **Для 3D** дополнительно понадобится [компилятор C++17](#compiler). Первый ролик со звездой можно сделать до его установки.
 
-**С Git** воспользуйтесь командами ниже. Они берут фиксированную версию `v0.2`. Окружение Python хранится отдельно от кода скилла.
+### Выберите способ установки
+
+**Из ZIP.** [Скачайте архив 0.2 для Codex](https://github.com/ai4bordon/procedural-animation/releases/download/v0.2/procedural-animation-v0.2-codex.zip). В Windows нажмите **Win + R**, введите `%USERPROFILE%` и нажмите **Enter**. Откройте папку `.agents`, внутри неё — `skills`. Если этих папок нет, создайте их. Извлеките туда папку `procedural-animation` из архива. Должен получиться путь `%USERPROFILE%\.agents\skills\procedural-animation\SKILL.md`. Перейдите к шагу 1 и пропустите шаг 3.
+
+**Через Git.** Если [Git](https://git-scm.com/downloads) уже установлен, выполните все шаги ниже. Так вы получите текущую версию из ветки `main` вместе с актуальной инструкцией.
 
 ### Windows · PowerShell
 
+> [!IMPORTANT]
+> **Выполняйте по одной команде в одном окне PowerShell.** Скопируйте одну строку, вставьте её и нажмите **Enter**. Дождитесь появления приглашения `PS …>` и переходите к следующему шагу. Если возникла ошибка, сначала устраните её. При успешном присваивании переменных PowerShell обычно ничего не выводит.
+
+**1. Задайте путь к скиллу.**
+
 ```powershell
 $skillDir = Join-Path $env:USERPROFILE ".agents\skills\procedural-animation"
+```
+
+**2. Задайте путь к отдельному окружению Python.**
+
+```powershell
 $venvDir = Join-Path $env:USERPROFILE ".venvs\procedural-animation"
-git clone --branch v0.2 --depth 1 https://github.com/ai4bordon/procedural-animation.git "$skillDir"
+```
+
+**3. Только для установки через Git.** Если вы распаковали ZIP, переходите к шагу 4.
+
+```powershell
+git clone --branch main --depth 1 https://github.com/ai4bordon/procedural-animation.git "$skillDir"
+```
+
+**4. Убедитесь, что PowerShell видит скилл.** Ожидаемый результат — `True`. Если видите `False`, проверьте, не появилась ли вторая вложенная папка `procedural-animation`.
+
+```powershell
+Test-Path -LiteralPath "$skillDir\SKILL.md" -PathType Leaf
+```
+
+**5. Создайте окружение Python.** Если вместо `py -3.11` используете `python` версии 3.10 или новее, замените только начало этой команды.
+
+```powershell
 py -3.11 -m venv "$venvDir"
+```
+
+**6. Укажите интерпретатор из нового окружения.**
+
+```powershell
 $pythonExe = Join-Path $venvDir "Scripts\python.exe"
+```
+
+**7. Укажите путь к скрипту.**
+
+```powershell
 $motion = Join-Path $skillDir "scripts\motion.py"
+```
+
+**8. Установите зависимости.** Дождитесь окончания загрузки.
+
+```powershell
 & $pythonExe -m pip install -r "$skillDir\requirements.txt"
+```
+
+**9. Проверьте окружение.**
+
+```powershell
 & $pythonExe $motion doctor
 ```
 
-Если вместо команды `py -3.11` у вас доступна `python` подходящей версии, используйте её при создании окружения. Активация через PowerShell не требуется.
+В новом окне PowerShell перед работой с командами повторите только шаги **1, 2, 6 и 7**, чтобы восстановить переменные. Активация окружения не требуется.
 
 <details>
 <summary><strong>Linux и macOS · терминал</strong></summary>
 
+Укажите папку скилла.
+
 ```bash
 skill_dir="$HOME/.agents/skills/procedural-animation"
+```
+
+Укажите папку для окружения.
+
+```bash
 venv_dir="$HOME/.venvs/procedural-animation"
-git clone --branch v0.2 --depth 1 https://github.com/ai4bordon/procedural-animation.git "$skill_dir"
+```
+
+Клонируйте репозиторий. Пропустите эту команду, если распаковали ZIP в `~/.agents/skills/`.
+
+```bash
+git clone --branch main --depth 1 https://github.com/ai4bordon/procedural-animation.git "$skill_dir"
+```
+
+Создайте окружение.
+
+```bash
 python3 -m venv "$venv_dir"
+```
+
+Задайте путь к интерпретатору.
+
+```bash
 python_exe="$venv_dir/bin/python"
+```
+
+Задайте путь к скрипту.
+
+```bash
 motion="$skill_dir/scripts/motion.py"
+```
+
+Установите зависимости.
+
+```bash
 "$python_exe" -m pip install -r "$skill_dir/requirements.txt"
+```
+
+Проверьте окружение.
+
+```bash
 "$python_exe" "$motion" doctor
 ```
 
-В примерах для PowerShell заменяйте `& $pythonExe $motion` на `"$python_exe" "$motion"`. Для каждой новой сессии терминала повторите строки с присваиванием переменных.
+В следующих примерах заменяйте `& $pythonExe $motion` на `"$python_exe" "$motion"`. Для каждой новой сессии терминала повторите строки с присваиванием переменных.
 
 </details>
 
@@ -72,9 +160,13 @@ motion="$skill_dir/scripts/motion.py"
 
 `doctor` выводит версию, пути к Python и FFmpeg, поле `cpp` и имена сцен. Если видите `"version": "0.2"` и путь к FFmpeg, начните с `star`. Значение `"cpp": null` допустимо для 2D и фото.
 
+<a id="compiler"></a>
+
+### Компилятор для 3D
+
 Для **лотоса, дракона и собственной 3D-геометрии** нужен компилятор C++17.
 
-- **Windows x64** — установите [Build Tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентами «Разработка классических приложений на C++», MSVC x64 и Windows SDK. Откройте новый терминал и снова выполните `doctor`. Ожидаемое значение `cpp` — `msvc`.
+- **Windows x64** — установите [Build Tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентами «Разработка классических приложений на C++», MSVC x64 и Windows SDK. В новом окне PowerShell повторите шаги **1, 2, 6, 7 и 9**. Ожидаемое значение `cpp` — `msvc`.
 - **Linux и macOS** — нужен `g++` или `clang++` в PATH. В поле `cpp` появится `cxx`.
 
 Первое обращение к 3D-сцене запускает компиляцию. Библиотека сохраняется в `.native` внутри проекта. Изменения исходников приводят к новой сборке.
@@ -85,7 +177,7 @@ motion="$skill_dir/scripts/motion.py"
 
 ### Через Codex
 
-Откройте новый чат и выберите `$procedural-animation`. Например, вставьте этот запрос.
+Войдите в Codex, откройте новый чат и выберите `$procedural-animation`. Например, вставьте этот запрос.
 
 > $procedural-animation Собери 84 голубые и янтарные искры в стеклянную звезду. Сделай вертикальный ролик 640×800 на 4 секунды при 24 кадрах/с. Добавь музыку. Сохрани MP4, GIF и постер.
 
@@ -93,7 +185,7 @@ motion="$skill_dir/scripts/motion.py"
 
 ### Через терминал
 
-В том же окне PowerShell перейдите в папку, где хотите сохранить работу. Эта команда создаст 96 кадров и соберёт ролик со звуком.
+В том же окне PowerShell откройте папку, где хотите сохранить работу. Эта команда создаст 96 кадров и соберёт ролик со звуком.
 
 ```powershell
 & $pythonExe $motion make work/star --preset star --count 84 --size 640x800 --seconds 4 --fps 24 --poster 85 --out outputs/star
@@ -124,6 +216,8 @@ motion="$skill_dir/scripts/motion.py"
 
 ### Три примера для PowerShell
 
+Выберите один сюжет. Каждая команда создаёт отдельный проект. Если открыли новое окно, сначала повторите шаги **1, 2, 6 и 7** инструкции для Windows.
+
 Для **фото** замените `portrait.png` на путь к своему снимку. Проект сохранит копию в `source.png`.
 
 ```powershell
@@ -136,10 +230,10 @@ motion="$skill_dir/scripts/motion.py"
 & $pythonExe $motion make work/lotus --preset lotus --material gold --count 420 --size 1280x720 --seconds 6 --fps 24 --seed 415 --poster 111 --out outputs/lotus
 ```
 
-**Серебряный дракон** с тысячей капель. Для короткого варианта из галереи укажите `--size 640x360 --seconds 3 --fps 12 --poster 21`.
+**Золотой дракон «Аурум».** Тысяча капель, 12 секунд, Full HD. Команда воспроизводит сцену с настройками, близкими к оригиналу из галереи.
 
 ```powershell
-& $pythonExe $motion make work/dragon --preset dragon --material silver --count 1000 --size 1920x1080 --seconds 12 --fps 24 --poster 168 --out outputs/dragon
+& $pythonExe $motion make work/dragon --preset dragon --material gold --count 1000 --seed 1209 --size 1920x1080 --seconds 12 --fps 24 --poster 168 --out outputs/dragon
 ```
 
 ### Настройки изображения и звука
@@ -158,17 +252,31 @@ motion="$skill_dir/scripts/motion.py"
 
 ## Как сделать собственную сцену
 
-Готовый шаблон задаёт начальную геометрию. Чтобы получить другой сюжет, измените его копию в проекте или попросите Codex сделать это. Например, для механической птицы пригодятся шарниры и перепонки дракона, но форму корпуса, оперение и траекторию полёта нужно задать отдельно.
+Готовый шаблон задаёт начальную геометрию. Чтобы получить другой сюжет, попросите Codex изменить копию шаблона в папке проекта. Например, для механической птицы пригодятся шарниры и перепонки дракона, но форму корпуса, оперение и траекторию полёта нужно задать отдельно.
 
-1. Создайте папку проекта через `init`.
-2. Отредактируйте `scene.py` для 2D или `model.cpp` для 3D, а затем `project.json`. Укажите дополнительные файлы сцены в массиве `assets`.
-3. Сделайте лист ключевых кадров командой `sheet`. Перед долгим рендером посмотрите, помещается ли объект в кадр и правильно ли соединены движущиеся части.
-4. Выполните `render` и `export`. В команде `make` по умолчанию используется звук `cinematic`, в `export` — `synth`.
+Выполните команды по одной. После первого шага откройте `scene.py` для 2D или `model.cpp` для 3D, затем `project.json`. Укажите дополнительные файлы сцены в массиве `assets`. Перед долгим рендером посмотрите, помещается ли объект в кадр и правильно ли соединены движущиеся части.
+
+**1. Создайте проект с карпом кои.**
 
 ```powershell
 & $pythonExe $motion init work/custom --preset koi --size 640x800 --fps 24 --seconds 4
+```
+
+**2. Внесите правки в сцену и соберите раскадровку.**
+
+```powershell
 & $pythonExe $motion sheet work/custom --at "0,20,48,72,95"
+```
+
+**3. Просмотрите раскадровку и запустите рендер.**
+
+```powershell
 & $pythonExe $motion render work/custom
+```
+
+**4. Соберите видео со звуком и обложкой.**
+
+```powershell
 & $pythonExe $motion export work/custom --audio cinematic --poster 48 --out outputs/custom
 ```
 
@@ -177,9 +285,21 @@ motion="$skill_dir/scripts/motion.py"
 
 Повторный `render` проверяет имеющиеся кадры и пропускает пригодные. Для локальной правки сохраните копию исходников, исправьте нужную фазу движения и задайте границы включительно.
 
+Пересчитайте только кадры с 33-го по 48-й включительно.
+
 ```powershell
 & $pythonExe $motion render work/custom --range 33:48
+```
+
+Посмотрите исправленный фрагмент вместе с соседними кадрами.
+
+```powershell
 & $pythonExe $motion sheet work/custom --cached --at "32,33,40,48,49"
+```
+
+Сохраните новую версию в отдельной папке.
+
+```powershell
 & $pythonExe $motion export work/custom --audio cinematic --poster 48 --out outputs/custom-revision
 ```
 
@@ -192,10 +312,27 @@ motion="$skill_dir/scripts/motion.py"
 
 Подготовьте отдельную папку из 96 изображений 1280×720 с непрерывной нумерацией, например `0000.png` … `0095.png`. Можно начинать с 0 или 1. Для файлов с альфа-каналом сначала задайте фон.
 
+Создайте пустой проект с параметрами вашего видео.
+
 ```powershell
 & $pythonExe $motion init work/import --size 1280x720 --seconds 4 --fps 24
+```
+
+Импортируйте изображения из папки `frames`.
+
+```powershell
 & $pythonExe $motion ingest work/import ./frames
+```
+
+Проверьте шесть кадров на одном листе.
+
+```powershell
 & $pythonExe $motion sheet work/import --cached --samples 6
+```
+
+Укажите путь к своей записи вместо `./soundtrack.wav` и соберите фильм.
+
+```powershell
 & $pythonExe $motion export work/import --audio "./soundtrack.wav" --out outputs/import
 ```
 
@@ -235,4 +372,4 @@ motion="$skill_dir/scripts/motion.py"
 
 [Все команды](references/commands.md) · [Сцена и движение](references/scene.md) · [Геометрия и материалы 3D](references/3d.md) · [Музыка и эффекты](references/audio.md) · [Инструкции для агента](SKILL.md) · [История выпусков](CHANGELOG.md)
 
-Обновление с предрелиза удобно делать в новой папке. Сохраните свои проекты и локальную настройку FFmpeg. Если хотите следить за разработкой, клонируйте ветку `main` без параметра `--branch v0.2`.
+Обновление с предрелиза удобно делать в новой папке. Сохраните свои проекты и локальную настройку FFmpeg. Для обновления Git-копии без собственных правок откройте терминал в папке скилла и выполните `git pull --ff-only`.
