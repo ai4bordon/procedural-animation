@@ -1,0 +1,24 @@
+{"query":"Оживи логотип кодом локально, отрисуй кадры и собери MP4.","lang":"ru","should_trigger":true}
+{"query":"На Python сделай процедурный ролик из 60 капель со звуком","lang":"ru","should_trigger":true}
+{"query":"Пересчитай только взмах с 44 по 58 кадр нашей анимации и обнови GIF","lang":"ru","should_trigger":true}
+{"query":"Собери мой набор кадров в ролик с музыкой, постером и превью GIF через FFmpeg","lang":"ru","should_trigger":true}
+{"query":"Нужен глянцевый CGI с физикой, оживи кодом без сети","lang":"ru","should_trigger":true}
+{"query":"Возобнови покадровый рендер моей сцены после обрыва","lang":"ru","should_trigger":true}
+{"query":"Сделай раскадровку перед просчётом сцены Python","lang":"ru","should_trigger":true}
+{"query":"Слей сотню цветных частиц в одну объёмную звезду и оживи локально","lang":"ru","should_trigger":true}
+{"query":"Make a procedural animation in Python with sound and export a GIF too","lang":"en","should_trigger":true}
+{"query":"Re-render only frames 31-44 of my local animation","lang":"en","should_trigger":true}
+{"query":"Assemble this PNG sequence and WAV into an MP4 plus a poster","lang":"en","should_trigger":true}
+{"query":"Animate a flock of procedural sparks into a logo locally","lang":"en","should_trigger":true}
+{"query":"Resume the interrupted offline frame render, keep completed PNGs","lang":"en","should_trigger":true}
+{"query":"Generate a contact sheet from my animated scene at six timestamps","lang":"en","should_trigger":true}
+{"query":"Create a glossy moving 3D shape using code, render offline","lang":"en","should_trigger":true}
+{"query":"Render my sprite animation to a numbered frame sequence and preview GIF","lang":"en","should_trigger":true}
+{"query":"Нарисуй одну статичную иллюстрацию для обложки","lang":"ru","should_trigger":false}
+{"query":"Сделай статичную HTML-страницу с титрами","lang":"ru","should_trigger":false}
+{"query":"Настрой модель для генерации изображений у моего провайдера","lang":"ru","should_trigger":false}
+{"query":"Сделай фотореалистичный портрет через A6API с референсом","lang":"ru","should_trigger":false}
+{"query":"Generate one transparent PNG sprite, just the still","lang":"en","should_trigger":false}
+{"query":"Fix CSS transitions in a web page","lang":"en","should_trigger":false}
+{"query":"Change the active image provider","lang":"en","should_trigger":false}
+{"query":"Write a screenplay for an animated short, just the text","lang":"en","should_trigger":false}
